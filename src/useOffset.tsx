@@ -1,32 +1,35 @@
-import { useRef } from "@lynx-js/react";
-import type { TouchEvent } from "@lynx-js/types";
+import { useMainThreadRef } from "@lynx-js/react";
+import type { MainThread } from "@lynx-js/types";
 
 export function useOffset({
   onOffsetUpdate,
 }: {
   onOffsetUpdate: (offset: number) => void;
 }) {
-  const touchStartXRef = useRef<number>(0);
-  const touchStartCurrentOffsetRef = useRef<number>(0);
-  const currentOffsetRef = useRef<number>(0);
+  const touchStartXRef = useMainThreadRef<number>(0);
+  const touchStartCurrentOffsetRef = useMainThreadRef<number>(0);
+  const currentOffsetRef = useMainThreadRef<number>(0);
 
   function updateOffset(offset: number) {
+    "main thread";
     currentOffsetRef.current = offset;
     onOffsetUpdate(offset);
   }
 
-  function handleTouchStart(e: TouchEvent) {
+  function handleTouchStart(e: MainThread.TouchEvent) {
+    "main thread";
     touchStartXRef.current = e.touches[0].clientX;
     touchStartCurrentOffsetRef.current = currentOffsetRef.current;
   }
 
-  function handleTouchMove(e: TouchEvent) {
+  function handleTouchMove(e: MainThread.TouchEvent) {
+    "main thread";
     const delta = e.touches[0].clientX - touchStartXRef.current;
-    const offset = touchStartCurrentOffsetRef.current + delta;
-    updateOffset(offset);
+    updateOffset(touchStartCurrentOffsetRef.current + delta);
   }
 
-  function handleTouchEnd(e: TouchEvent) {
+  function handleTouchEnd(e: MainThread.TouchEvent) {
+    "main thread";
     touchStartXRef.current = 0;
     touchStartCurrentOffsetRef.current = 0;
   }

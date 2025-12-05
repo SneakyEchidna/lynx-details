@@ -19,10 +19,10 @@ export function Swiper({
     <view className="swiper-wrapper">
       <view
         className="swiper-container"
-        ref={containerRef}
-        bindtouchstart={handleTouchStart}
-        bindtouchmove={handleTouchMove}
-        bindtouchend={handleTouchEnd}
+        main-thread:ref={containerRef}
+        main-thread:bindtouchstart={handleTouchStart}
+        main-thread:bindtouchmove={handleTouchMove}
+        main-thread:bindtouchend={handleTouchEnd}
       >
         {data.map((pic) => <SwiperItem pic={pic} itemWidth={itemWidth} />)}
       </view>
