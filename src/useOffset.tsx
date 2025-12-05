@@ -7,11 +7,15 @@ export function useOffset({
   onIndexUpdate,
   itemWidth,
   dataLength,
+  duration,
+  MTEasing,
 }: {
   onOffsetUpdate: (offset: number) => void;
   onIndexUpdate: (index: number) => void;
   itemWidth: number;
   dataLength: number;
+  duration?: number;
+  MTEasing?: (t: number) => number;
 }) {
   const touchStartXRef = useMainThreadRef<number>(0);
   const touchStartCurrentOffsetRef = useMainThreadRef<number>(0);
@@ -70,6 +74,8 @@ export function useOffset({
         "main thread";
         updateOffset(offset);
       },
+      duration,
+      easing: MTEasing,
     });
   }
 

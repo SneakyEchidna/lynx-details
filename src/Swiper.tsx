@@ -8,9 +8,14 @@ import { useUpdateSwiperStyle } from "./useUpdateSwiperStyle";
 export function Swiper({
   data,
   itemWidth = SystemInfo.pixelWidth / SystemInfo.pixelRatio,
+  duration,
+  "main-thread:easing": MTEasing,
 }: {
   data: string[];
   itemWidth?: number;
+
+  duration?: number;
+  "main-thread:easing"?: (t: number) => number;
 }) {
   const [current, setCurrent] = useState(0);
 
@@ -20,6 +25,8 @@ export function Swiper({
     dataLength: data.length,
     onIndexUpdate: setCurrent,
     onOffsetUpdate: updateSwiperStyle,
+    duration,
+    MTEasing,
   });
 
   function handleItemClick(index: number) {
