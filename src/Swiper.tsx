@@ -16,10 +16,16 @@ export function Swiper({
 
   const { containerRef, updateSwiperStyle } = useUpdateSwiperStyle();
   const { handleTouchStart, handleTouchMove, handleTouchEnd, updateIndex } = useOffset({
-    onOffsetUpdate: updateSwiperStyle,
-    onIndexUpdate: setCurrent,
     itemWidth,
+    dataLength: data.length,
+    onIndexUpdate: setCurrent,
+    onOffsetUpdate: updateSwiperStyle,
   });
+
+  function handleItemClick(index: number) {
+    setCurrent(index);
+    updateIndex(index);
+  }
 
   return (
     <view className="swiper-wrapper">
@@ -32,7 +38,7 @@ export function Swiper({
       >
         {data.map((pic) => <SwiperItem pic={pic} itemWidth={itemWidth} />)}
       </view>
-      <Indicator total={data.length} current={current} onItemClick={updateIndex} />
+      <Indicator total={data.length} current={current} onItemClick={handleItemClick} />
     </view>
   );
 }
