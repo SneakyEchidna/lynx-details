@@ -1,3 +1,5 @@
+import {useState} from "react";
+import {Indicator} from "./Components/Indicator";
 import "./styles.scss";
 import { SwiperItem } from "./SwiperItem";
 import { useOffset } from "./useOffset";
@@ -10,6 +12,8 @@ export function Swiper({
   data: string[];
   itemWidth?: number;
 }) {
+  const [current, setCurrent] = useState(0);
+
   const { containerRef, updateSwiperStyle } = useUpdateSwiperStyle();
   const { handleTouchStart, handleTouchMove, handleTouchEnd } = useOffset({
     onOffsetUpdate: updateSwiperStyle,
@@ -26,6 +30,7 @@ export function Swiper({
       >
         {data.map((pic) => <SwiperItem pic={pic} itemWidth={itemWidth} />)}
       </view>
+      <Indicator total={data.length} current={current} />
     </view>
   );
 }
