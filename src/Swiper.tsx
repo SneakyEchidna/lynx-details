@@ -15,7 +15,7 @@ export function Swiper({
   const [current, setCurrent] = useState(0);
 
   const { containerRef, updateSwiperStyle } = useUpdateSwiperStyle();
-  const { handleTouchStart, handleTouchMove, handleTouchEnd } = useOffset({
+  const { handleTouchStart, handleTouchMove, handleTouchEnd, updateIndex } = useOffset({
     onOffsetUpdate: updateSwiperStyle,
     onIndexUpdate: setCurrent,
     itemWidth,
@@ -32,7 +32,7 @@ export function Swiper({
       >
         {data.map((pic) => <SwiperItem pic={pic} itemWidth={itemWidth} />)}
       </view>
-      <Indicator total={data.length} current={current} />
+      <Indicator total={data.length} current={current} onItemClick={updateIndex} />
     </view>
   );
 }
