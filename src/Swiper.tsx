@@ -1,6 +1,6 @@
-import {useState} from "react";
-import {Indicator} from "./Components/Indicator";
 import "./styles.scss";
+import { useState } from "@lynx-js/react";
+import { Indicator } from "./Components/Indicator";
 import { SwiperItem } from "./SwiperItem";
 import { useOffset } from "./useOffset";
 import { useUpdateSwiperStyle } from "./useUpdateSwiperStyle";
@@ -17,6 +17,8 @@ export function Swiper({
   const { containerRef, updateSwiperStyle } = useUpdateSwiperStyle();
   const { handleTouchStart, handleTouchMove, handleTouchEnd } = useOffset({
     onOffsetUpdate: updateSwiperStyle,
+    onIndexUpdate: setCurrent,
+    itemWidth,
   });
 
   return (
